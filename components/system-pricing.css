@@ -1,6 +1,23 @@
 .s-pricing {
-  background: #eeeee5;
-  border-top: 1px solid #10231d16;
+  --pricing-text: #f5f3eb;
+  --pricing-muted: #b5c2b4;
+  --pricing-rule: #ffffff26;
+  background: var(--s-dark);
+  color: var(--pricing-text);
+  border-top: 1px solid var(--pricing-rule);
+}
+
+.s-pricing .s-section-kicker > span {
+  border-color: #ffffff40;
+}
+
+.s-pricing .s-section-aside,
+.s-pricing .s-section-intro > p {
+  color: var(--pricing-muted);
+}
+
+.s-pricing.s-section h2 > span {
+  color: var(--s-green);
 }
 
 .s-pricing .s-section-intro {
@@ -8,7 +25,7 @@
 }
 
 .s-pricing-guidance {
-  color: var(--s-muted);
+  color: var(--pricing-muted);
   font-size: 12px;
   line-height: 1.8;
   max-width: 720px;
@@ -22,9 +39,9 @@
 }
 
 .s-pricing-card {
-  --pricing-accent: #718e33;
-  background: #faf9f3;
-  border: 1px solid #10231d20;
+  --pricing-accent: #b2d16e;
+  background: #192f25;
+  border: 1px solid var(--pricing-rule);
   border-top: 3px solid var(--s-green);
   border-radius: 6px;
   padding: 30px 26px 26px;
@@ -34,25 +51,25 @@
 }
 
 .s-pricing-blue {
-  --pricing-accent: #5271ff;
+  --pricing-accent: #a1b0ff;
   border-top-color: var(--s-blue);
 }
 
 .s-pricing-coral {
-  --pricing-accent: #bd5842;
+  --pricing-accent: #ffac98;
   border-top-color: var(--s-coral);
 }
 
 .s-pricing-audience {
   font-size: 10px;
   line-height: 1.6;
-  color: var(--s-muted);
+  color: var(--pricing-muted);
   margin-bottom: 18px !important;
 }
 
 .s-pricing-audience strong {
   font-weight: 600;
-  color: var(--s-dark);
+  color: var(--pricing-text);
 }
 
 .s-pricing-card h3 {
@@ -67,22 +84,22 @@
 .s-pricing-description {
   font-size: 12px;
   line-height: 1.85;
-  color: var(--s-muted);
+  color: var(--pricing-muted);
   margin-top: 16px !important;
   min-height: 67px;
 }
 
 .s-pricing-investment {
   width: 100%;
-  border-top: 1px solid #10231d1c;
-  border-bottom: 1px solid #10231d1c;
+  border-top: 1px solid var(--pricing-rule);
+  border-bottom: 1px solid var(--pricing-rule);
   margin-top: 24px;
   padding: 20px 0;
 }
 
 .s-pricing-investment > span {
   font-size: 10px;
-  color: var(--s-muted);
+  color: var(--pricing-muted);
 }
 
 .s-pricing-price {
@@ -113,7 +130,7 @@
   align-items: center;
   gap: 5px;
   margin-top: 12px !important;
-  color: var(--s-muted);
+  color: var(--pricing-muted);
   font-size: 10px;
 }
 
@@ -126,7 +143,7 @@
 
 .s-pricing-time strong {
   font-weight: 550;
-  color: var(--s-dark);
+  color: var(--pricing-text);
 }
 
 .s-pricing-features {
@@ -156,20 +173,20 @@
 }
 
 .s-pricing-example {
-  border-top: 1px solid #10231d1c;
+  border-top: 1px solid var(--pricing-rule);
   padding-top: 18px;
   min-height: 110px;
   margin-bottom: 20px;
 }
 
 .s-pricing-example > span {
-  color: #6e7862;
+  color: var(--pricing-muted);
   font-size: 8px;
   letter-spacing: 1.5px;
 }
 
 .s-pricing-example > p {
-  color: var(--s-muted);
+  color: var(--pricing-muted);
   font-size: 11px;
   line-height: 1.85;
   margin-top: 8px !important;
@@ -177,8 +194,8 @@
 
 .s-pricing-cta {
   width: 100%;
-  background: var(--s-dark);
-  color: var(--s-paper) !important;
+  background: var(--s-green);
+  color: var(--s-dark) !important;
   gap: 14px;
   padding-inline: 17px;
   font-size: 11px;
@@ -186,11 +203,11 @@
 }
 
 .s-pricing-cta:hover {
-  background: #244132;
+  background: #aed260;
 }
 
 .s-pricing-cta .s-icon {
-  color: var(--s-green);
+  color: var(--s-dark);
   width: 17px;
   height: 17px;
 }
@@ -198,14 +215,14 @@
 .s-pricing-terms {
   font-size: 11px;
   line-height: 1.95;
-  color: var(--s-muted);
+  color: var(--pricing-muted);
   margin-top: 25px !important;
   max-width: 1080px;
 }
 
 .s-pricing-terms strong {
   font-weight: 600;
-  color: var(--s-dark);
+  color: var(--pricing-text);
 }
 
 .s-pricing-conversation {
@@ -215,7 +232,7 @@
   gap: 25px;
   margin-top: 32px;
   padding-top: 25px;
-  border-top: 1px solid #10231d26;
+  border-top: 1px solid var(--pricing-rule);
 }
 
 .s-pricing-conversation h3 {
@@ -228,12 +245,13 @@
   font-size: 12px;
   line-height: 1.8;
   margin-top: 7px !important;
-  color: var(--s-muted);
+  color: var(--pricing-muted);
 }
 
 .s-pricing-conversation .s-text-link {
   flex-shrink: 0;
-  border-bottom: 1px solid #10231d40;
+  color: var(--s-green);
+  border-bottom: 1px solid #96bd4560;
   padding-block: 10px;
 }
 
@@ -386,7 +404,7 @@
   }
 
   .s-pricing-example {
-    border-top: 1px solid #10231d1c;
+    border-top: 1px solid var(--pricing-rule);
     padding-top: 18px;
     margin-bottom: 23px;
   }
