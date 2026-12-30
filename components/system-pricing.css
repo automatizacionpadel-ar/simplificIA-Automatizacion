@@ -39,8 +39,12 @@
 }
 
 .s-pricing-card {
-  --pricing-accent: #b2d16e;
-  background: #192f25;
+  --pricing-text: #10231d;
+  --pricing-muted: #69746b;
+  --pricing-rule: #10231d1c;
+  --pricing-accent: #718e33;
+  background: #f9f9f4;
+  color: var(--pricing-text);
   border: 1px solid var(--pricing-rule);
   border-top: 3px solid var(--s-green);
   border-radius: 6px;
@@ -51,12 +55,12 @@
 }
 
 .s-pricing-blue {
-  --pricing-accent: #a1b0ff;
+  --pricing-accent: #5271ff;
   border-top-color: var(--s-blue);
 }
 
 .s-pricing-coral {
-  --pricing-accent: #ffac98;
+  --pricing-accent: #bd5842;
   border-top-color: var(--s-coral);
 }
 
