@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { buildWhatsAppLink, WHATSAPP_MESSAGES } from "./whatsapp";
 import { SiteIcon, type SiteIconProps } from "./SiteIcon";
+import { SystemPricing } from "./SystemPricing";
 import "./system-landing.css";
 
 type IconName =
@@ -41,6 +42,7 @@ const navLinks = [
   { id: "soluciones", label: "Qué resolvemos" },
   { id: "logistica", label: "Caso logística" },
   { id: "proceso", label: "Cómo trabajamos" },
+  { id: "inversion", label: "Inversión" },
 ];
 
 function Header() {
@@ -834,11 +836,13 @@ export function SystemLanding() {
           </div>
         </section>
 
+        <SystemPricing />
+
         <section className="s-section s-faq">
           <div className="s-container s-faq-grid">
             <div>
               <span className="s-section-kicker">
-                <span>04</span> ANTES DE EMPEZAR
+                <span>05</span> ANTES DE EMPEZAR
               </span>
               <h2>
                 Hablemos
@@ -866,7 +870,7 @@ export function SystemLanding() {
           <div className="s-container s-contact-grid">
             <div className="s-contact-copy">
               <span className="s-section-kicker">
-                <span>05</span> EMPECEMOS POR UNA CHARLA
+                <span>06</span> EMPECEMOS POR UNA CHARLA
               </span>
               <h2>
                 ¿Qué te gustaría
@@ -901,6 +905,7 @@ export function SystemLanding() {
               <a href="#soluciones">Qué resolvemos</a>
               <a href="#logistica">Caso logística</a>
               <a href="#proceso">Cómo trabajamos</a>
+              <a href="#inversion">Inversión</a>
               <a href="#contacto">Hablemos</a>
             </div>
             <div className="s-footer-other">
