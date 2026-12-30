@@ -1,3 +1,4 @@
+import { SiteIcon } from './SiteIcon';
 import React from 'react';
 import { buildWhatsAppLink, WHATSAPP_MESSAGES } from './whatsapp';
 
@@ -51,8 +52,8 @@ export const ValueProp: React.FC = () => {
               key={fact.value}
               className="group p-8 bg-white dark:bg-primary/10 rounded-[2rem] border border-slate-100 dark:border-white/5 shadow-sm hover:shadow-md transition-all"
             >
-              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors mb-4">
-                <span className="material-symbols-outlined text-[20px]">{fact.icon}</span>
+              <div className="w-10 h-10 rounded-sm bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors mb-4">
+                <SiteIcon name={fact.icon} className="text-[20px]" />
               </div>
               <div className="text-2xl font-black text-slate-900 dark:text-white mb-1">{fact.value}</div>
               <div className="text-[10px] text-primary font-bold uppercase tracking-widest mb-3">{fact.label}</div>

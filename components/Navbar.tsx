@@ -1,3 +1,4 @@
+import { SiteIcon } from './SiteIcon';
 import React, { useState } from 'react';
 
 interface NavbarProps {
@@ -9,11 +10,10 @@ interface NavbarProps {
 }
 
 const SECTION_LINKS = [
-  { label: 'Fidelización', id: 'fidelizacion' },
-  { label: 'Webs con turnos', id: 'webs-locales' },
-  { label: 'Cómo funciona', id: 'proceso' },
-  { label: 'Por qué elegirnos', id: 'beneficios' },
-  { label: 'Para empresas', id: 'servicios' },
+  { label: 'Qué resolvemos', id: 'soluciones' },
+  { label: 'Caso logística', id: 'logistica' },
+  { label: 'Cómo trabajamos', id: 'proceso' },
+  { label: 'Hablemos', id: 'contacto' },
 ];
 
 const linkClass =
@@ -71,17 +71,15 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             onClick={toggleDarkMode}
             aria-label={isDarkMode ? 'Activar modo claro' : 'Activar modo oscuro'}
-            className="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors"
+            className="p-2 rounded-sm bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors"
           >
-            <span className="material-symbols-outlined text-[20px]">
-              {isDarkMode ? 'light_mode' : 'dark_mode'}
-            </span>
+            <SiteIcon name={isDarkMode ? 'light_mode' : 'dark_mode'} className="text-[20px]" />
           </button>
           <a
             href="https://fidelizacion.simplificia.com.ar"
-            className="hidden sm:inline-flex items-center gap-2 bg-primary hover:bg-primary-dark transition-all text-primary-foreground px-5 py-2 rounded-full font-bold text-sm"
+            className="hidden sm:inline-flex items-center gap-2 bg-primary hover:bg-primary-dark transition-all text-primary-foreground px-5 py-2 rounded-sm font-bold text-sm"
           >
-            <span className="material-symbols-outlined text-[18px]">login</span>
+            <SiteIcon name="login" className="text-[18px]" />
             Login
           </a>
           <button
@@ -89,9 +87,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
-            className="md:hidden p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors"
+            className="md:hidden p-2 rounded-sm bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors"
           >
-            <span className="material-symbols-outlined text-[22px]">{mobileOpen ? 'close' : 'menu'}</span>
+            <SiteIcon name={mobileOpen ? 'close' : 'menu'} className="text-[22px]" />
           </button>
         </div>
       </div>
@@ -105,7 +103,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             href="https://fidelizacion.simplificia.com.ar"
             className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 font-bold text-primary-foreground"
           >
-            <span className="material-symbols-outlined text-[18px]">login</span>
+            <SiteIcon name="login" className="text-[18px]" />
             Login
           </a>
         </nav>

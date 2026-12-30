@@ -1,3 +1,4 @@
+import { SiteIcon } from './SiteIcon';
 import React, { useState } from 'react';
 import {
   fidelizacionPlans,
@@ -150,8 +151,8 @@ export const SolicitudTarjeta: React.FC<SolicitudTarjetaProps> = ({
       <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col">
         <main className="flex-1 w-[95%] md:w-[80%] mx-auto px-4 sm:px-6 py-16 md:py-24 text-center">
           <div className="bg-white dark:bg-slate-900 rounded-super border border-slate-100 dark:border-white/5 shadow-2xl p-10 md:p-14 space-y-6">
-            <div className="w-20 h-20 mx-auto rounded-full bg-primary/10 flex items-center justify-center text-primary">
-              <span className="material-symbols-outlined text-5xl">check_circle</span>
+            <div className="w-20 h-20 mx-auto rounded-sm bg-primary/10 flex items-center justify-center text-primary">
+              <SiteIcon name="check_circle" className="text-5xl" />
             </div>
             <h1 className="text-3xl md:text-4xl font-black text-slate-900 dark:text-white">
               ¡Solicitud recibida, {form.nombre.split(' ')[0]}!
@@ -211,8 +212,8 @@ export const SolicitudTarjeta: React.FC<SolicitudTarjetaProps> = ({
               onClick={(e) => e.stopPropagation()}
               className="w-full max-w-md bg-white dark:bg-slate-900 rounded-super border border-slate-100 dark:border-white/10 shadow-2xl p-8 md:p-10 text-center space-y-4"
             >
-              <div className="w-16 h-16 mx-auto rounded-full bg-primary/10 flex items-center justify-center text-primary">
-                <span className="material-symbols-outlined text-4xl">support_agent</span>
+              <div className="w-16 h-16 mx-auto rounded-sm bg-primary/10 flex items-center justify-center text-primary">
+                <SiteIcon name="support_agent" className="text-4xl" />
               </div>
               <h2 id="solicitud-modal-title" className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white">
                 ¡Solicitud recibida!
@@ -249,13 +250,13 @@ export const SolicitudTarjeta: React.FC<SolicitudTarjetaProps> = ({
           onClick={onBack}
           className="mb-8 inline-flex items-center gap-2 text-sm font-bold text-slate-500 dark:text-slate-400 hover:text-primary transition-colors"
         >
-          <span className="material-symbols-outlined text-[20px]">arrow_back</span>
+          <SiteIcon name="arrow_back" className="text-[20px]" />
           Volver
         </button>
 
         <div className="space-y-4 mb-10 text-center sm:text-left">
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-extrabold uppercase tracking-widest border border-primary/10">
-            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-primary/10 text-primary text-[10px] font-extrabold uppercase tracking-widest border border-primary/10">
+            <span className="w-1.5 h-1.5 rounded-sm bg-primary animate-pulse"></span>
             Solicitud de tarjeta digital
           </span>
           <h1 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
@@ -378,7 +379,7 @@ export const SolicitudTarjeta: React.FC<SolicitudTarjetaProps> = ({
                   <button
                     type="button"
                     onClick={() => setEditingSelection(false)}
-                    className="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-600 transition-colors hover:border-primary hover:text-primary dark:border-white/15 dark:text-slate-300"
+                    className="rounded-sm border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-600 transition-colors hover:border-primary hover:text-primary dark:border-white/15 dark:text-slate-300"
                   >
                     Listo
                   </button>
@@ -414,7 +415,7 @@ export const SolicitudTarjeta: React.FC<SolicitudTarjetaProps> = ({
                             : 'bg-primary/10 text-primary'
                         }`}
                       >
-                        <span className="material-symbols-outlined text-[22px]">{plan.icon}</span>
+                        <SiteIcon name={plan.icon} className="text-[22px]" />
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="flex items-center gap-2">
@@ -422,7 +423,7 @@ export const SolicitudTarjeta: React.FC<SolicitudTarjetaProps> = ({
                             {plan.name}
                           </span>
                           {plan.highlighted && (
-                            <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-black uppercase tracking-widest text-primary">
+                            <span className="rounded-sm bg-primary/10 px-2 py-0.5 text-[9px] font-black uppercase tracking-widest text-primary">
                               {FIDELIZACION_HIGHLIGHT_LABEL}
                             </span>
                           )}
@@ -440,13 +441,13 @@ export const SolicitudTarjeta: React.FC<SolicitudTarjetaProps> = ({
                         </span>
                       </span>
                       <span
-                        className={`ml-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-all ${
+                        className={`ml-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-sm border-2 transition-all ${
                           selected
                             ? 'border-primary bg-primary text-primary-foreground'
                             : 'border-slate-300 dark:border-slate-600'
                         }`}
                       >
-                        {selected && <span className="material-symbols-outlined text-[14px]">check</span>}
+                        {selected && <SiteIcon name="check" className="text-[14px]" />}
                       </span>
                     </button>
                   );
@@ -492,20 +493,20 @@ export const SolicitudTarjeta: React.FC<SolicitudTarjetaProps> = ({
             </div>
           ) : (
             <div className="relative overflow-hidden rounded-[2rem] border border-primary/20 bg-gradient-to-br from-primary/[0.09] via-white to-white p-6 shadow-sm dark:from-primary/15 dark:via-slate-900 dark:to-slate-900 md:p-8">
-              <div className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-primary/10 blur-3xl" />
-              <div className="pointer-events-none absolute -bottom-24 left-10 h-40 w-40 rounded-full bg-emerald-soft/10 blur-3xl" />
+              <div className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-sm bg-primary/10 blur-3xl" />
+              <div className="pointer-events-none absolute -bottom-24 left-10 h-40 w-40 rounded-sm bg-emerald-soft/10 blur-3xl" />
               <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
                 <div className="flex items-start gap-4">
                   <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-xl shadow-primary/25">
-                    <span className="material-symbols-outlined text-[28px]">{selectedPlan.icon}</span>
+                    <SiteIcon name={selectedPlan.icon} className="text-[28px]" />
                   </div>
                   <div>
                     <p className="text-[10px] font-black uppercase tracking-[0.25em] text-primary">Plan elegido</p>
                     <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                       {selectedPlan.name}
                     </h2>
-                    <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-primary/15 bg-white/70 px-3 py-1 text-[11px] font-bold text-slate-600 backdrop-blur dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
-                      <span className="material-symbols-outlined text-[15px] text-primary">calendar_month</span>
+                    <div className="mt-2 inline-flex items-center gap-1.5 rounded-sm border border-primary/15 bg-white/70 px-3 py-1 text-[11px] font-bold text-slate-600 backdrop-blur dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
+                      <SiteIcon name="calendar_month" className="text-[15px] text-primary" />
                       Pago {selectedCycle.label.toLowerCase()} · {selectedCycle.months}{' '}
                       {selectedCycle.months === 1 ? 'mes' : 'meses'}
                     </div>
@@ -522,7 +523,7 @@ export const SolicitudTarjeta: React.FC<SolicitudTarjetaProps> = ({
                   </p>
                   {selectedPricing && selectedPricing.discount > 0 ? (
                     <p className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-primary">
-                      <span className="material-symbols-outlined text-[15px]">savings</span>
+                      <SiteIcon name="savings" className="text-[15px]" />
                       Ahorrás {formatArs(selectedPricing.discount)}
                     </p>
                   ) : (
@@ -535,7 +536,7 @@ export const SolicitudTarjeta: React.FC<SolicitudTarjetaProps> = ({
                     onClick={() => setEditingSelection(true)}
                     className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 transition-colors hover:text-primary dark:text-slate-400"
                   >
-                    <span className="material-symbols-outlined text-[16px]">tune</span>
+                    <SiteIcon name="tune" className="text-[16px]" />
                     Cambiar plan o pago
                   </button>
                 </div>

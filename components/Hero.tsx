@@ -1,3 +1,4 @@
+import { SiteIcon } from './SiteIcon';
 import React from 'react';
 
 const TOTAL_STAMPS = 10;
@@ -13,8 +14,8 @@ export const Hero: React.FC<HeroProps> = ({ onSolicitar }) => {
       <div className="absolute top-0 left-0 w-full h-full organic-gradient -z-10" />
       <div className="flex flex-col lg:flex-row items-center gap-16">
         <div className="flex-1 text-center lg:text-left space-y-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-extrabold uppercase tracking-widest border border-primary/10">
-            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-primary/10 text-primary text-[10px] font-extrabold uppercase tracking-widest border border-primary/10">
+            <span className="w-1.5 h-1.5 rounded-sm bg-primary animate-pulse"></span>
             Fidelización digital
           </div>
           <h1 className="text-5xl md:text-7xl font-black text-emerald-950 dark:text-white leading-[1.05] tracking-tight">
@@ -50,17 +51,17 @@ export const Hero: React.FC<HeroProps> = ({ onSolicitar }) => {
             role="img"
             aria-label="Maqueta de una tarjeta de fidelización digital dentro de un celular: 9 de 10 sellos completados y la frase Tu 10º corte es gratis"
           >
-            <div className="absolute left-1/2 top-3 z-20 h-5 w-24 -translate-x-1/2 rounded-full bg-primary dark:bg-slate-900" />
+            <div className="absolute left-1/2 top-3 z-20 h-5 w-24 -translate-x-1/2 rounded-sm bg-primary dark:bg-slate-900" />
             <div className="overflow-hidden rounded-[2.1rem] bg-primary/10 pt-8 dark:bg-slate-800">
               <div className="px-4 pb-5">
                 <div className="relative overflow-hidden rounded-[1.6rem] bg-primary/10 p-5 text-emerald-950 shadow-xl dark:bg-slate-950 dark:text-white">
-                  <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-emerald-soft/10 blur-2xl" />
+                  <div className="absolute -right-8 -top-8 h-28 w-28 rounded-sm bg-emerald-soft/10 blur-2xl" />
                   <div className="relative z-10">
                     <div className="mb-4 flex items-center justify-between">
                       <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-emerald-700 dark:text-white/60">
                         Tarjeta de sellos
                       </span>
-                      <span className="material-symbols-outlined text-[20px] text-primary">content_cut</span>
+                      <SiteIcon name="content_cut" className="text-[20px] text-primary" />
                     </div>
                     <p className="mb-5 text-xl font-black leading-tight text-emerald-950 dark:text-white">Tu 10º corte es gratis</p>
                     <div className="mb-5 grid grid-cols-5 gap-2.5">
@@ -75,15 +76,13 @@ export const Hero: React.FC<HeroProps> = ({ onSolicitar }) => {
                                 : 'border-dashed border-emerald-400/60 bg-white/50 text-emerald-500 dark:border-white/30 dark:bg-white/5 dark:text-white/40'
                             }`}
                           >
-                            <span className="material-symbols-outlined text-[16px]">
-                              {filled ? 'content_cut' : 'add'}
-                            </span>
+                            <SiteIcon name={filled ? 'content_cut' : 'add'} className="text-[16px]" />
                           </div>
                         );
                       })}
                     </div>
                     <div className="flex items-center justify-between text-xs font-bold">
-                      <span className="rounded-full bg-primary/20 px-3 py-1.5 text-emerald-800 dark:text-primary">9 de 10 sellos</span>
+                      <span className="rounded-sm bg-primary/20 px-3 py-1.5 text-emerald-800 dark:text-primary">9 de 10 sellos</span>
                       <span className="text-emerald-700 dark:text-white/60">Te falta 1</span>
                     </div>
                   </div>
@@ -92,7 +91,7 @@ export const Hero: React.FC<HeroProps> = ({ onSolicitar }) => {
                   <span className="text-[11px] font-semibold text-emerald-700 dark:text-slate-400">
                     Guardada en la billetera del celular
                   </span>
-                  <span className="material-symbols-outlined text-[20px] text-primary">wallet</span>
+                  <SiteIcon name="wallet" className="text-[20px] text-primary" />
                 </div>
               </div>
             </div>

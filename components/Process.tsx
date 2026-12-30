@@ -1,3 +1,4 @@
+import { SiteIcon } from './SiteIcon';
 import React from 'react';
 
 const STEPS = [
@@ -48,7 +49,7 @@ export const Process: React.FC = () => {
               <div key={step.title} className={`group ${idx === 1 ? 'lg:pt-20' : ''}`}>
                 <div className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-white/5 rounded-super p-10 shadow-xl shadow-slate-100 dark:shadow-none transition-all duration-500 hover:-translate-y-4 group-hover:border-primary/20">
                   <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-8">
-                    <span className="material-symbols-outlined text-4xl">{step.icon}</span>
+                    <SiteIcon name={step.icon} className="text-4xl" />
                   </div>
                   <div className="space-y-4">
                     <div className="flex items-center gap-3 text-primary font-bold text-[10px] uppercase tracking-[0.2em]">

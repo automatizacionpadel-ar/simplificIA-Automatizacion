@@ -1,3 +1,4 @@
+import { SiteIcon } from './SiteIcon';
 import React from 'react';
 import { buildWhatsAppLink, WHATSAPP_MESSAGES } from './whatsapp';
 
@@ -40,7 +41,7 @@ export const Services: React.FC = () => {
         {SERVICE_LIST.map((service, idx) => (
           <div key={idx} className="glass-card rounded-[2.5rem] bg-emerald-soft/10 p-8 hover:border-primary/40 transition-all duration-300 hover:-translate-y-2 group">
             <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
-              <span className="material-symbols-outlined text-[32px]">{service.icon}</span>
+              <SiteIcon name={service.icon} className="text-[32px]" />
             </div>
             <h3 className="text-xl font-bold mb-3 text-slate-900 dark:text-white">{service.title}</h3>
             <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">{service.description}</p>

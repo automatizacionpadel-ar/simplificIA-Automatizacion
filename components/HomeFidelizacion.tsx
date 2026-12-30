@@ -1,3 +1,4 @@
+import { SiteIcon } from './SiteIcon';
 import React from 'react';
 import { fidelizacionPlans, formatArs, FIDELIZACION_HIGHLIGHT_LABEL } from './fidelizacionPlans';
 
@@ -107,12 +108,12 @@ export const HomeFidelizacion: React.FC<HomeFidelizacionProps> = ({ onGoFideliza
               className="glass-card rounded-[2.5rem] bg-emerald-soft/10 p-8 hover:border-primary/40 transition-all duration-300 hover:-translate-y-2 group relative"
             >
               {card.badge && (
-                <span className="absolute top-6 right-6 bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full">
+                <span className="absolute top-6 right-6 bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-sm">
                   {card.badge}
                 </span>
               )}
               <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
-                <span className="material-symbols-outlined text-[32px]">{card.icon}</span>
+                <SiteIcon name={card.icon} className="text-[32px]" />
               </div>
               <h3 className="text-xl font-bold mb-3 text-slate-900 dark:text-white">{card.title}</h3>
               <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">{card.description}</p>
@@ -126,8 +127,8 @@ export const HomeFidelizacion: React.FC<HomeFidelizacionProps> = ({ onGoFideliza
               key={benefit.title}
               className="group p-8 bg-white dark:bg-primary/10 rounded-[2rem] border border-slate-100 dark:border-white/5 shadow-sm hover:shadow-md transition-all"
             >
-              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors mb-4">
-                <span className="material-symbols-outlined text-[20px]">{benefit.icon}</span>
+              <div className="w-10 h-10 rounded-sm bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors mb-4">
+                <SiteIcon name={benefit.icon} className="text-[20px]" />
               </div>
               <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">{benefit.title}</h3>
               <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">{benefit.description}</p>
@@ -136,7 +137,7 @@ export const HomeFidelizacion: React.FC<HomeFidelizacionProps> = ({ onGoFideliza
         </div>
 
         <div className="mb-20 overflow-hidden rounded-[2.5rem] bg-emerald-soft/10 p-8 md:p-12 text-slate-900 relative dark:bg-slate-900 dark:text-white">
-          <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-primary/20 blur-3xl" />
+          <div className="absolute -right-16 -top-16 h-56 w-56 rounded-sm bg-primary/20 blur-3xl" />
           <div className="relative z-10 flex flex-col md:flex-row items-center gap-10">
             <div className="flex-shrink-0">
               <QrPlaceholder />
@@ -201,12 +202,10 @@ export const HomeFidelizacion: React.FC<HomeFidelizacionProps> = ({ onGoFideliza
                         : 'w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors'
                     }
                   >
-                    <span className={`material-symbols-outlined text-3xl ${plan.highlighted ? 'text-primary-foreground' : ''}`}>
-                      {plan.icon}
-                    </span>
+                    <SiteIcon name={plan.icon} className={`text-3xl ${plan.highlighted ? 'text-primary-foreground' : ''}`} />
                   </div>
                   {plan.highlighted && (
-                    <span className="bg-primary-foreground text-primary text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full whitespace-nowrap">
+                    <span className="bg-primary-foreground text-primary text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-sm whitespace-nowrap">
                       {FIDELIZACION_HIGHLIGHT_LABEL}
                     </span>
                   )}
@@ -234,11 +233,11 @@ export const HomeFidelizacion: React.FC<HomeFidelizacionProps> = ({ onGoFideliza
                   {plan.features.map((feature) => (
                     <li key={feature.label} className="flex items-start gap-3">
                       <div
-                        className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${
+                        className={`w-6 h-6 rounded-sm flex items-center justify-center flex-shrink-0 mt-0.5 ${
                           plan.highlighted ? 'bg-primary-foreground/20 text-primary-foreground' : 'bg-primary/10 text-primary'
                         }`}
                       >
-                        <span className="material-symbols-outlined text-[16px] font-bold">check</span>
+                        <SiteIcon name="check" className="text-[16px] font-bold" />
                       </div>
                       <span
                         className={`text-sm font-medium ${plan.highlighted ? 'text-primary-foreground/90' : 'text-slate-600 dark:text-slate-400'}`}
@@ -246,7 +245,7 @@ export const HomeFidelizacion: React.FC<HomeFidelizacionProps> = ({ onGoFideliza
                         {feature.label}
                         {feature.comingSoon && (
                           <span
-                            className={`ml-2 inline-block text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full ${
+                            className={`ml-2 inline-block text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-sm ${
                               plan.highlighted
                                 ? 'bg-primary-foreground/20 text-primary-foreground'
                                 : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300'

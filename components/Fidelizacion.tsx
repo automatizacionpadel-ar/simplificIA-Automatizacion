@@ -1,3 +1,4 @@
+import { SiteIcon } from './SiteIcon';
 import React, { useState } from 'react';
 import {
   fidelizacionPlans,
@@ -150,11 +151,11 @@ const FaqItem: React.FC<{ question: string; answer: string; open: boolean; onTog
       >
         <span className="font-bold text-slate-900 dark:text-white">{question}</span>
         <span
-          className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-colors ${
+          className={`w-8 h-8 rounded-sm flex items-center justify-center flex-shrink-0 transition-colors ${
             open ? 'bg-primary text-primary-foreground' : 'bg-primary/10 text-primary'
           }`}
         >
-          <span className="material-symbols-outlined text-[20px]">{open ? 'remove' : 'add'}</span>
+          <SiteIcon name={open ? 'remove' : 'add'} className="text-[20px]" />
         </span>
       </button>
     </h3>
@@ -172,14 +173,14 @@ const LoyaltyCardMock: React.FC = () => (
     role="img"
     aria-label="Ejemplo de tarjeta de sellos digital en un celular: 7 de 10 sellos completados"
   >
-    <div className="mx-auto mb-3 h-1.5 w-24 rounded-full bg-slate-200 dark:bg-slate-700" />
+    <div className="mx-auto mb-3 h-1.5 w-24 rounded-sm bg-slate-200 dark:bg-slate-700" />
     <div className="rounded-[2rem] bg-primary p-6 text-primary-foreground relative overflow-hidden">
-      <div className="absolute -top-10 -right-10 w-40 h-40 bg-primary-foreground/10 rounded-full" />
-      <div className="absolute -bottom-12 -left-12 w-48 h-48 bg-black/10 rounded-full" />
+      <div className="absolute -top-10 -right-10 w-40 h-40 bg-primary-foreground/10 rounded-sm" />
+      <div className="absolute -bottom-12 -left-12 w-48 h-48 bg-black/10 rounded-sm" />
       <div className="relative z-10">
         <div className="flex items-center justify-between mb-1">
           <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-primary-foreground/80">Mi café favorito</span>
-          <span className="material-symbols-outlined text-primary-foreground/90">local_cafe</span>
+          <SiteIcon name="local_cafe" className="text-primary-foreground/90" />
         </div>
         <p className="font-black text-xl mb-4">Comprá 10 y llevate el 11 gratis</p>
         <div className="grid grid-cols-5 gap-2.5 mb-4">
@@ -190,19 +191,19 @@ const LoyaltyCardMock: React.FC = () => (
                 i < FILLED_STAMPS ? 'bg-primary-foreground border-primary-foreground text-primary' : 'bg-primary-foreground/20 border-primary-foreground/50 text-primary-foreground/70 border-dashed'
               }`}
             >
-              <span className="material-symbols-outlined text-[18px]">{i < FILLED_STAMPS ? 'coffee' : 'lock_open'}</span>
+              <SiteIcon name={i < FILLED_STAMPS ? 'coffee' : 'lock_open'} className="text-[18px]" />
             </div>
           ))}
         </div>
         <div className="flex items-center justify-between text-xs font-bold">
-          <span className="bg-primary-foreground/20 rounded-full px-3 py-1.5">7 de 10 sellos</span>
+          <span className="bg-primary-foreground/20 rounded-sm px-3 py-1.5">7 de 10 sellos</span>
           <span className="text-primary-foreground/80">Te faltan 3</span>
         </div>
       </div>
     </div>
     <div className="px-4 py-4 flex items-center justify-between">
       <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Guardada en la billetera del celular</span>
-      <span className="material-symbols-outlined text-primary">wallet</span>
+      <SiteIcon name="wallet" className="text-primary" />
     </div>
   </div>
 );
@@ -221,8 +222,8 @@ export const Fidelizacion: React.FC<FidelizacionProps> = ({ onStartAudit, onSoli
         {/* Hero */}
         <div className="flex flex-col lg:flex-row items-center gap-16 mb-24">
           <div className="flex-1 text-center lg:text-left space-y-8">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-extrabold uppercase tracking-widest border border-primary/10">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-primary/10 text-primary text-[10px] font-extrabold uppercase tracking-widest border border-primary/10">
+              <span className="w-1.5 h-1.5 rounded-sm bg-primary animate-pulse"></span>
               Fidelización
             </div>
             <h2 className="text-4xl md:text-6xl font-black text-slate-900 dark:text-white leading-[1.05] tracking-tight">
@@ -272,7 +273,7 @@ export const Fidelizacion: React.FC<FidelizacionProps> = ({ onStartAudit, onSoli
               className="glass-card rounded-[2.5rem] bg-emerald-soft/10 p-8 hover:border-primary/40 transition-all duration-300 hover:-translate-y-2 group"
             >
               <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
-                <span className="material-symbols-outlined text-[32px]">{step.icon}</span>
+                <SiteIcon name={step.icon} className="text-[32px]" />
               </div>
               <div className="flex items-center gap-3 text-primary font-bold text-[10px] uppercase tracking-[0.2em] mb-3">
                 <div className="h-[2px] w-8 bg-primary" /> Paso {idx + 1}
@@ -295,12 +296,12 @@ export const Fidelizacion: React.FC<FidelizacionProps> = ({ onStartAudit, onSoli
               className="glass-card rounded-[2.5rem] bg-emerald-soft/10 p-8 hover:border-primary/40 transition-all duration-300 hover:-translate-y-2 group relative"
             >
               {card.badge && (
-                <span className="absolute top-6 right-6 bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full">
+                <span className="absolute top-6 right-6 bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-sm">
                   {card.badge}
                 </span>
               )}
               <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
-                <span className="material-symbols-outlined text-[32px]">{card.icon}</span>
+                <SiteIcon name={card.icon} className="text-[32px]" />
               </div>
               <h4 className="text-xl font-bold mb-3 text-slate-900 dark:text-white">{card.title}</h4>
               <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">{card.description}</p>
@@ -320,7 +321,7 @@ export const Fidelizacion: React.FC<FidelizacionProps> = ({ onStartAudit, onSoli
               className="glass-card rounded-[1.5rem] p-6 flex items-center gap-4 hover:border-primary/40 transition-all"
             >
               <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary flex-shrink-0">
-                <span className="material-symbols-outlined text-[28px]">{business.icon}</span>
+                <SiteIcon name={business.icon} className="text-[28px]" />
               </div>
               <span className="text-sm font-bold text-slate-900 dark:text-white leading-snug">{business.label}</span>
             </div>
@@ -338,15 +339,15 @@ export const Fidelizacion: React.FC<FidelizacionProps> = ({ onStartAudit, onSoli
               key={idx}
               className="group p-8 bg-white dark:bg-primary/10 rounded-[2rem] border border-slate-100 dark:border-white/5 shadow-sm hover:shadow-md transition-all"
             >
-              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors mb-4">
-                <span className="material-symbols-outlined text-[20px]">{benefit.icon}</span>
+              <div className="w-10 h-10 rounded-sm bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors mb-4">
+                <SiteIcon name={benefit.icon} className="text-[20px]" />
               </div>
               <h4 className="text-xl font-bold text-slate-900 dark:text-white mb-2">{benefit.title}</h4>
               <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">{benefit.description}</p>
             </div>
           ))}
           <div className="p-8 bg-primary rounded-[2rem] text-primary-foreground flex flex-col justify-center shadow-xl shadow-primary/20">
-            <span className="material-symbols-outlined text-4xl mb-4">wallet</span>
+            <SiteIcon name="wallet" className="text-4xl mb-4" />
             <h4 className="text-xl font-black mb-2">Compatible con Google Wallet</h4>
             <p className="text-primary-foreground/80 text-sm leading-relaxed">
               Tus clientes guardan la tarjeta en la billetera del celular. En iPhone acceden desde un enlace web, y el
@@ -388,7 +389,7 @@ export const Fidelizacion: React.FC<FidelizacionProps> = ({ onStartAudit, onSoli
                   {cycle.label}
                   {cycle.discountMonths > 0 && (
                     <span
-                      className={`ml-2 text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full ${
+                      className={`ml-2 text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-sm ${
                         active ? 'bg-primary-foreground/20 text-primary-foreground' : 'bg-primary/10 text-primary'
                       }`}
                     >
@@ -425,10 +426,10 @@ export const Fidelizacion: React.FC<FidelizacionProps> = ({ onStartAudit, onSoli
                         : 'w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors'
                     }
                   >
-                    <span className={`material-symbols-outlined text-3xl ${plan.highlighted ? 'text-primary-foreground' : ''}`}>{plan.icon}</span>
+                    <SiteIcon name={plan.icon} className={`text-3xl ${plan.highlighted ? 'text-primary-foreground' : ''}`} />
                   </div>
                   {plan.highlighted && (
-                    <span className="bg-primary-foreground text-primary text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full whitespace-nowrap">
+                    <span className="bg-primary-foreground text-primary text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-sm whitespace-nowrap">
                       {FIDELIZACION_HIGHLIGHT_LABEL}
                     </span>
                   )}
@@ -453,7 +454,7 @@ export const Fidelizacion: React.FC<FidelizacionProps> = ({ onStartAudit, onSoli
                       {pricing.discount > 0 ? (
                         <div className="mt-3 flex flex-wrap items-center gap-2">
                           <span
-                            className={`inline-block text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full ${
+                            className={`inline-block text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-sm ${
                               plan.highlighted ? 'bg-primary-foreground/20 text-primary-foreground' : 'bg-primary/10 text-primary'
                             }`}
                           >
@@ -485,11 +486,11 @@ export const Fidelizacion: React.FC<FidelizacionProps> = ({ onStartAudit, onSoli
                   {plan.features.map((feature, i) => (
                     <li key={i} className="flex items-start gap-3">
                       <div
-                        className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${
+                        className={`w-6 h-6 rounded-sm flex items-center justify-center flex-shrink-0 mt-0.5 ${
                           plan.highlighted ? 'bg-primary-foreground/20 text-primary-foreground' : 'bg-primary/10 text-primary'
                         }`}
                       >
-                        <span className="material-symbols-outlined text-[16px] font-bold">check</span>
+                        <SiteIcon name="check" className="text-[16px] font-bold" />
                       </div>
                       <span
                         className={`text-sm font-medium ${plan.highlighted ? 'text-primary-foreground/90' : 'text-slate-600 dark:text-slate-400'}`}
@@ -497,7 +498,7 @@ export const Fidelizacion: React.FC<FidelizacionProps> = ({ onStartAudit, onSoli
                         {feature.label}
                         {feature.comingSoon && (
                           <span
-                            className={`ml-2 inline-block text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full ${
+                            className={`ml-2 inline-block text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-sm ${
                               plan.highlighted ? 'bg-primary-foreground/20 text-primary-foreground' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300'
                             }`}
                           >

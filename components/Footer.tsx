@@ -1,3 +1,4 @@
+import { SiteIcon } from './SiteIcon';
 import React from 'react';
 import { buildWhatsAppLink, WHATSAPP_MESSAGES } from './whatsapp';
 
@@ -22,8 +23,7 @@ export const Footer: React.FC<FooterProps> = ({ onGoFidelizacion, onGoSection })
             </div>
           </div>
           <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed max-w-xs">
-            Tarjetas de fidelización y webs con turnos para negocios locales de Argentina. Sin app, sin cartón y con
-            precios claros.
+            Sistemas a medida para empresas de Argentina. Tus procesos, tu equipo y tu información, mejor conectados.
           </p>
         </div>
 
@@ -32,20 +32,20 @@ export const Footer: React.FC<FooterProps> = ({ onGoFidelizacion, onGoSection })
           <ul className="space-y-4 text-sm font-medium text-slate-500 dark:text-slate-400">
             <li>
               <a
-                href="#webs-locales"
-                onClick={(event) => goToSection(event, 'webs-locales')}
+                href="/#soluciones"
+                onClick={(event) => goToSection(event, 'soluciones')}
                 className="hover:text-primary transition-colors"
               >
-                Webs con turnos
+                Sistemas a medida
               </a>
             </li>
             <li>
               <a
-                href="#servicios"
-                onClick={(event) => goToSection(event, 'servicios')}
+                href="/#logistica"
+                onClick={(event) => goToSection(event, 'logistica')}
                 className="hover:text-primary transition-colors"
               >
-                Para empresas
+                Caso logística
               </a>
             </li>
           </ul>
@@ -76,9 +76,9 @@ export const Footer: React.FC<FooterProps> = ({ onGoFidelizacion, onGoSection })
         <div className="space-y-6">
           <h5 className="font-bold text-slate-900 dark:text-white text-[10px] uppercase tracking-[0.2em]">Contactanos</h5>
           <ul className="space-y-4 text-sm font-medium text-slate-500 dark:text-slate-400">
-            <li><span className="material-symbols-outlined align-middle">mail</span> info@simplificia.com.ar</li>
+            <li><SiteIcon name="mail" className="align-middle" /> info@simplificia.com.ar</li>
             <li>
-              <span className="material-symbols-outlined align-middle">phone</span>{' '}
+              <SiteIcon name="phone" className="align-middle" />{' '}
               <a
                 href={buildWhatsAppLink(WHATSAPP_MESSAGES.consulta)}
                 target="_blank"

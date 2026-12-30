@@ -1,0 +1,66 @@
+@import "tailwindcss" source(none);
+@source './App.tsx';
+@source './components/**/*.{ts,tsx}';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #96bd45;
+  --color-primary-dark: #15803d;
+  --color-primary-foreground: #ffffff;
+  --color-emerald-soft: #34d399;
+  --color-background-light: #f9fafb;
+  --color-background-dark: #111827;
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --radius-super: 2.5rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-[#f9fafb] text-slate-900 font-sans transition-colors duration-300;
+  }
+  .dark body {
+    @apply bg-[#111827] text-white;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+}
+
+.site-icon {
+  display: inline-block;
+  vertical-align: -0.125em;
+  flex-shrink: 0;
+}
+
+.organic-gradient {
+  background: radial-gradient(
+    circle at 50% -20%,
+    rgb(22 163 74 / 0.12),
+    transparent 70%
+  );
+}
+
+.glass-card {
+  @apply bg-white/80 backdrop-blur-xl border border-black/5 transition-all duration-300;
+}
+.dark .glass-card {
+  @apply bg-slate-900/40 border-white/10;
+}
+.curved-path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 0;
+  filter: drop-shadow(0 0 5px rgb(22 163 74 / 0.2));
+}

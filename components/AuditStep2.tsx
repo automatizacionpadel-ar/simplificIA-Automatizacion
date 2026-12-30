@@ -1,3 +1,4 @@
+import { SiteIcon } from './SiteIcon';
 
 import React from 'react';
 
@@ -23,7 +24,7 @@ export const AuditStep2: React.FC<AuditStep2Props> = ({ onBack, onHome }) => {
           </button>
           <div className="flex items-center gap-6">
             <button onClick={onBack} className="text-sm font-semibold text-slate-500 hover:text-primary transition-colors">Volver al inicio</button>
-            <button className="bg-primary hover:bg-primary-dark transition-all text-primary-foreground px-6 py-2.5 rounded-full font-bold text-sm tracking-wide">
+            <button className="bg-primary hover:bg-primary-dark transition-all text-primary-foreground px-6 py-2.5 rounded-sm font-bold text-sm tracking-wide">
               Ayuda
             </button>
           </div>
@@ -34,7 +35,7 @@ export const AuditStep2: React.FC<AuditStep2Props> = ({ onBack, onHome }) => {
         <div className="grid lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5 space-y-10">
             <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest border border-primary/20">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-sm bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest border border-primary/20">
                 Auditoría Gratuita
               </div>
               <h1 className="text-4xl md:text-5xl font-black leading-tight tracking-tight text-slate-900 dark:text-white">
@@ -47,7 +48,7 @@ export const AuditStep2: React.FC<AuditStep2Props> = ({ onBack, onHome }) => {
 
             <div className="flex items-center gap-4 p-6 bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-white/5 shadow-sm">
               <div className="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">
-                <span className="material-symbols-outlined text-4xl">account_circle</span>
+                <SiteIcon name="account_circle" className="text-4xl" />
               </div>
               <div>
                 <h4 className="font-bold text-slate-900 dark:text-white">Nuestro equipo</h4>
@@ -64,8 +65,8 @@ export const AuditStep2: React.FC<AuditStep2Props> = ({ onBack, onHome }) => {
                   { t: '3. Plan de acción', d: 'Te llevás una hoja de ruta clara para automatizar sin gastar de más.' }
                 ].map((item, i) => (
                   <li key={i} className="flex items-start gap-3">
-                    <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0 mt-0.5">
-                      <span className="material-symbols-outlined text-[16px] font-bold">check</span>
+                    <div className="w-6 h-6 rounded-sm bg-primary/10 flex items-center justify-center text-primary flex-shrink-0 mt-0.5">
+                      <SiteIcon name="check" className="text-[16px] font-bold" />
                     </div>
                     <div>
                       <p className="font-bold text-slate-800 dark:text-slate-200">{item.t}</p>
@@ -76,7 +77,7 @@ export const AuditStep2: React.FC<AuditStep2Props> = ({ onBack, onHome }) => {
               </ul>
             </div>
             <div className="pt-6 flex items-center gap-2 text-slate-400 text-sm italic">
-              <span className="material-symbols-outlined text-[18px]">videocam</span>
+              <SiteIcon name="videocam" className="text-[18px]" />
               Videollamada vía Google Meet / Zoom
             </div>
           </div>
@@ -85,15 +86,15 @@ export const AuditStep2: React.FC<AuditStep2Props> = ({ onBack, onHome }) => {
             <div className="bg-white dark:bg-slate-900 rounded-[2.5rem] border border-slate-100 dark:border-white/5 shadow-2xl overflow-hidden">
               <div className="p-8 border-b border-slate-50 dark:border-white/5 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/20">
                 <div className="flex items-center gap-3">
-                  <span className="material-symbols-outlined text-primary">calendar_month</span>
+                  <SiteIcon name="calendar_month" className="text-primary" />
                   <h3 className="font-bold text-slate-900 dark:text-white capitalize">{monthLabel}</h3>
                 </div>
                 <div className="flex gap-2">
                   <button className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
-                    <span className="material-symbols-outlined text-[20px]">chevron_left</span>
+                    <SiteIcon name="chevron_left" className="text-[20px]" />
                   </button>
                   <button className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
-                    <span className="material-symbols-outlined text-[20px]">chevron_right</span>
+                    <SiteIcon name="chevron_right" className="text-[20px]" />
                   </button>
                 </div>
               </div>
@@ -119,7 +120,7 @@ export const AuditStep2: React.FC<AuditStep2Props> = ({ onBack, onHome }) => {
 
                 <div className="mt-12 space-y-6">
                   <h4 className="font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <span className="material-symbols-outlined text-primary text-[20px]">schedule</span>
+                    <SiteIcon name="schedule" className="text-primary text-[20px]" />
                     Horarios disponibles para el Miércoles 9:
                   </h4>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -133,7 +134,7 @@ export const AuditStep2: React.FC<AuditStep2Props> = ({ onBack, onHome }) => {
 
                 <div className="mt-10 pt-8 border-t border-slate-100 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-6">
                   <div className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 font-medium">
-                    <span className="material-symbols-outlined text-[18px]">public</span>
+                    <SiteIcon name="public" className="text-[18px]" />
                     Zona horaria: Buenos Aires (GMT-3)
                   </div>
                   <button className="w-full sm:w-auto bg-primary hover:bg-primary-dark transition-all text-primary-foreground px-10 py-4 rounded-2xl font-black text-lg shadow-xl shadow-primary/20">

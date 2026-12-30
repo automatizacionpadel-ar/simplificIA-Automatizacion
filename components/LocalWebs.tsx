@@ -1,3 +1,4 @@
+import { SiteIcon } from './SiteIcon';
 import React from 'react';
 import { buildWhatsAppLink, WHATSAPP_MESSAGES } from './whatsapp';
 
@@ -52,7 +53,7 @@ export const LocalWebs: React.FC = () => {
           {FEATURES.map((feature, idx) => (
             <div key={idx} className="glass-card rounded-[2.5rem] bg-emerald-soft/10 p-8 hover:border-primary/40 transition-all duration-300 hover:-translate-y-2 group">
               <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
-                <span className="material-symbols-outlined text-[32px]">{feature.icon}</span>
+                <SiteIcon name={feature.icon} className="text-[32px]" />
               </div>
               <h3 className="text-xl font-bold mb-3 text-slate-900 dark:text-white">{feature.title}</h3>
               <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">{feature.description}</p>
@@ -79,15 +80,15 @@ export const LocalWebs: React.FC = () => {
                       : 'w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-primary-foreground transition-colors'
                   }
                 >
-                  <span className={`material-symbols-outlined text-3xl ${plan.featured ? 'text-primary-foreground' : ''}`}>{plan.icon}</span>
+                  <SiteIcon name={plan.icon} className={`text-3xl ${plan.featured ? 'text-primary-foreground' : ''}`} />
                 </div>
                 <h3 className={`text-xl font-bold mb-2 ${plan.featured ? 'text-primary-foreground' : 'text-slate-900 dark:text-white'}`}>{plan.name}</h3>
                 <div className={`text-4xl font-black mb-6 ${plan.featured ? 'text-primary-foreground' : 'text-slate-900 dark:text-white'}`}>{plan.price}</div>
                 <ul className="space-y-3 mb-8 flex-1">
                   {plan.features.map((feature, i) => (
                     <li key={i} className="flex items-start gap-3">
-                      <div className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${plan.featured ? 'bg-primary-foreground/20 text-primary-foreground' : 'bg-primary/10 text-primary'}`}>
-                        <span className="material-symbols-outlined text-[16px] font-bold">check</span>
+                      <div className={`w-6 h-6 rounded-sm flex items-center justify-center flex-shrink-0 mt-0.5 ${plan.featured ? 'bg-primary-foreground/20 text-primary-foreground' : 'bg-primary/10 text-primary'}`}>
+                        <SiteIcon name="check" className="text-[16px] font-bold" />
                       </div>
                       <span className={`text-sm font-medium ${plan.featured ? 'text-primary-foreground/90' : 'text-slate-600 dark:text-slate-400'}`}>{feature}</span>
                     </li>
