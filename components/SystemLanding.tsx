@@ -550,6 +550,11 @@ function ContactForm() {
 
 const faqs = [
   {
+    question: "¿Desarrollan sistemas para empresas de toda Argentina?",
+    answer:
+      "Sí. Trabajamos de forma remota con empresas de Argentina. Desarrollamos sistemas web a medida para gestionar presupuestos, trabajos, clientes y cobros, y evaluamos las integraciones que necesita cada operación.",
+  },
+  {
     question: "¿Trabajan con empresas de cualquier rubro?",
     answer:
       "Podemos evaluar procesos de distintos rubros. Primero conversamos para entender qué necesitás, si un sistema a medida tiene sentido y qué alcance podemos cubrir. Logística es uno de los ejemplos que ya construimos.",
@@ -583,7 +588,8 @@ export function SystemLanding() {
           <div className="s-container s-hero-grid">
             <div className="s-hero-copy">
               <div className="s-eyebrow">
-                <span className="s-live-dot" /> SISTEMAS A MEDIDA · ARGENTINA
+                <span className="s-live-dot" /> SISTEMAS A MEDIDA PARA EMPRESAS
+                · ARGENTINA
               </div>
               <h1 id="hero-title">
                 Tu forma de
@@ -597,9 +603,9 @@ export function SystemLanding() {
                 <Icon className="s-title-spark" name="spark" />
               </h1>
               <p>
-                Convertimos procesos enredados en sistemas claros. Presupuestos,
-                trabajos, clientes y cobros, conectados a la medida de tu
-                empresa.
+                Desarrollamos sistemas a medida para empresas en Argentina.
+                Conectamos presupuestos, trabajos, clientes y cobros según tu
+                forma de trabajar.
               </p>
               <div className="s-hero-actions">
                 <a className="s-button s-button-green" href="#contacto">
@@ -896,9 +902,9 @@ export function SystemLanding() {
             <div>
               <Brand />
               <p>
-                Tu empresa. Tus procesos.
+                Desarrollo de sistemas a medida
                 <br />
-                Un sistema a tu medida.
+                para empresas en Argentina.
               </p>
             </div>
             <div className="s-footer-links">

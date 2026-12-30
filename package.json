@@ -10,9 +10,10 @@
   "packageManager": "npm@12.2.3",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr scripts/prerender.tsx --outDir .prerender && node .prerender/prerender.js",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:seo": "node scripts/check-seo.mjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",

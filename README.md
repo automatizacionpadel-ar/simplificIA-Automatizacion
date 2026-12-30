@@ -16,10 +16,24 @@ La web se sirve en `http://localhost:3000`.
 ```sh
 npm run build
 npm run typecheck
+npm run check:seo
 npm run preview
 ```
 
 El build de producción se genera en `dist/`. La portada no necesita claves de IA ni acceso a la base de datos del sistema de logística.
+
+## SEO e indexación
+
+`npm run build` compila el cliente, genera un render de React en Node y escribe HTML completo para `/`, `/fidelizacion`, `/solicitud-tarjeta` y la página 404. El cliente hidrata ese HTML. No se necesita un navegador ni un servidor de renderizado en producción.
+
+- `seo.ts` centraliza títulos, descripciones, canonical, Open Graph, Twitter y datos estructurados. El HTML inicial y los cambios de ruta usan los mismos metadatos.
+- `scripts/prerender.tsx` genera las páginas, `sitemap.xml`, `index.md`, `fidelizacion.md` y el alias `llm.txt` de `llms.txt`.
+- `public/robots.txt` permite el rastreo del sitio público y deja fuera las utilidades de WhatsApp y las APIs. No sustituye controles de acceso.
+- `public/llms.txt` sigue la propuesta de descripción de sitios para herramientas de IA. La versión Markdown de la portada obtiene precios y plazos de los mismos datos que las cards.
+- `/solicitud-tarjeta` y la página de error llevan `noindex`. El sitemap incluye únicamente la portada y fidelización.
+- `vercel.json` usa URLs limpias para los HTML generados. No se debe volver a añadir un fallback global a `index.html`: convertiría rutas inexistentes en respuestas 200 y serviría metadatos de portada en otras páginas.
+
+Después de publicar, se puede enviar `https://www.simplificia.com.ar/sitemap.xml` en Google Search Console y solicitar la indexación de la portada. Ni los metadatos ni `llms.txt` garantizan posiciones, indexación o menciones en respuestas de IA.
 
 ## Portada de sistemas
 

@@ -1,10 +1,46 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/llm.txt", "destination": "/llms.txt", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/:path*",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+        }
+      ]
+    },
+    {
+      "source": "/(llms|llm).txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+      ]
+    },
+    {
+      "source": "/:path*.md",
+      "headers": [
+        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
+    {
+      "source": "/ws-automatico/:path*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/api/:path*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    }
+  ],
   "rewrites": [
     { "source": "/ws-automatico/status", "destination": "/api/ws-status" },
     { "source": "/ws-automatico/qr", "destination": "/api/ws-qr" },
     { "source": "/ws-automatico/send", "destination": "/api/ws-send" },
     { "source": "/ws-automatico/check", "destination": "/api/ws-check" },
-    { "source": "/ws-automatico/(.*)", "destination": "/ws-automatico/$1" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/ws-automatico/(.*)", "destination": "/ws-automatico/$1" }
   ]
 }

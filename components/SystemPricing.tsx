@@ -2,7 +2,7 @@ import { SiteIcon } from "./SiteIcon";
 import { buildWhatsAppLink } from "./whatsapp";
 import "./system-pricing.css";
 
-const projectOptions = [
+export const projectOptions = [
   {
     id: "proceso",
     audience: "microempresas",

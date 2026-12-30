@@ -13,6 +13,7 @@ const SECTION_LINKS = [
   { label: 'Qué resolvemos', id: 'soluciones' },
   { label: 'Caso logística', id: 'logistica' },
   { label: 'Cómo trabajamos', id: 'proceso' },
+  { label: 'Inversión', id: 'inversion' },
   { label: 'Hablemos', id: 'contacto' },
 ];
 

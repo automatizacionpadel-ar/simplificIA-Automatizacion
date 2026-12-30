@@ -1,0 +1,24 @@
+# Simplificia
+
+> Desarrollo de sistemas y software a medida para microempresas, pequeñas empresas y empresas medianas en Argentina. Soluciones para presupuestos, trabajos, clientes, liquidaciones y cobros.
+
+Base URL: https://www.simplificia.com.ar/
+
+Simplificia diseña sistemas web alrededor de los procesos de cada empresa. La primera etapa comprende entender la operación, acordar un alcance y construir una versión útil. El mantenimiento, las integraciones y las ampliaciones se definen según cada proyecto.
+
+Los precios y plazos publicados son orientativos, no planes cerrados ni suscripciones. La demostración de logística utiliza datos ficticios y muestra funciones de un sistema construido; no es un acceso al sistema privado de un cliente.
+
+## Sistemas a medida
+
+- [Descripción completa en Markdown](https://www.simplificia.com.ar/index.md): servicios, ejemplo de logística, alcances, precios orientativos, plazos y contacto. Los precios se generan desde los mismos datos que las cards de la web.
+- [Sitio oficial](https://www.simplificia.com.ar/): desarrollo de sistemas a medida para empresas en Argentina.
+- [Qué resolvemos](https://www.simplificia.com.ar/#soluciones): presupuestos, órdenes de trabajo, cobros e integraciones.
+- [Caso de logística](https://www.simplificia.com.ar/#logistica): envíos, tarifas por empresa y zona, liquidaciones y pagos.
+- [Inversión orientativa](https://www.simplificia.com.ar/#inversion): rangos de inversión inicial y tiempos de implementación.
+- [Cómo trabajamos](https://www.simplificia.com.ar/#proceso): relevamiento, definición de alcance y puesta en marcha.
+- [Contacto](https://www.simplificia.com.ar/#contacto): consultas por formulario, WhatsApp o info@simplificia.com.ar.
+
+## Servicio complementario
+
+- [Fidelización en Markdown](https://www.simplificia.com.ar/fidelizacion.md): resumen del producto complementario para comercios.
+- [Tarjetas de fidelización digitales](https://www.simplificia.com.ar/fidelizacion): funciones y planes vigentes.

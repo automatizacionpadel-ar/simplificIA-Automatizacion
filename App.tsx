@@ -4,6 +4,8 @@ import { SystemLanding } from "./components/SystemLanding";
 import { Footer } from "./components/Footer";
 import { WhatsAppFloat } from "./components/WhatsAppFloat";
 import type { BillingCycleId } from "./components/fidelizacionPlans";
+import { applyPageMetadata, pageFromPath } from "./seo";
+import { scrollToCurrentHash } from "./navigation";
 
 const Fidelizacion = lazy(() =>
   import("./components/Fidelizacion").then((module) => ({
@@ -27,51 +29,14 @@ const SolicitudTarjeta = lazy(() =>
 );
 
 export type AppView =
-  "landing" | "fidelizacion" | "solicitud" | "step1" | "step2";
+  "landing" | "fidelizacion" | "solicitud" | "step1" | "step2" | "notfound";
 
 const FIDELIZACION_PATH = "/fidelizacion";
 const SOLICITUD_PATH = "/solicitud-tarjeta";
 
-const PAGE_META: Record<
-  "landing" | "fidelizacion" | "solicitud",
-  { title: string; description: string }
-> = {
-  landing: {
-    title: "Simplificia | Sistemas a medida para tu empresa",
-    description:
-      "Creamos sistemas a medida para empresas de Argentina. Organizá presupuestos, trabajos, clientes y cobros. Conocé nuestro sistema de logística.",
-  },
-  fidelizacion: {
-    title: "Tarjetas de fidelización digitales para comercios | SimplificIA",
-    description:
-      "Tarjeta de fidelización digital para comercios en Argentina: tarjeta de sellos digital y por puntos en la billetera del celular. Sin apps ni cartón.",
-  },
-  solicitud: {
-    title: "Solicitá tu tarjeta digital | SimplificIA",
-    description:
-      "Completá el formulario y solicitá tu tarjeta de fidelización digital para tu comercio. Te mostramos cómo quedaría, sin compromiso.",
-  },
-};
-
-function viewFromPath(): "landing" | "fidelizacion" | "solicitud" {
-  const path = window.location.pathname.replace(/\/+$/, "") || "/";
-  if (path === SOLICITUD_PATH) return "solicitud";
-  return path === FIDELIZACION_PATH ? "fidelizacion" : "landing";
-}
-
-function setMetaDescription(content: string) {
-  let tag = document.querySelector('meta[name="description"]');
-  if (!tag) {
-    tag = document.createElement("meta");
-    tag.setAttribute("name", "description");
-    document.head.appendChild(tag);
-  }
-  tag.setAttribute("content", content);
-}
-
-const App: React.FC = () => {
+const App: React.FC<{ initialPath: string }> = ({ initialPath }) => {
   const [isDarkMode, setIsDarkMode] = useState(true);
-  const [view, setView] = useState<AppView>(() => viewFromPath());
+  const [view, setView] = useState<AppView>(() => pageFromPath(initialPath));
   const [planSolicitud, setPlanSolicitud] = useState<string | null>(null);
   const [billingCycleSolicitud, setBillingCycleSolicitud] =
     useState<BillingCycleId>("monthly");
@@ -87,8 +52,7 @@ const App: React.FC = () => {
   // Sincroniza la vista con la URL (botones atrás/adelante del navegador).
   useEffect(() => {
     const onPopState = () => {
-      setView(viewFromPath());
-      window.scrollTo({ top: 0 });
+      setView(pageFromPath(window.location.pathname));
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
@@ -96,33 +60,31 @@ const App: React.FC = () => {
 
   // SEO por página.
   useEffect(() => {
-    const meta =
+    const page =
       view === "fidelizacion"
-        ? PAGE_META.fidelizacion
+        ? "fidelizacion"
         : view === "solicitud"
-          ? PAGE_META.solicitud
-          : PAGE_META.landing;
-    document.title = meta.title;
-    setMetaDescription(meta.description);
+          ? "solicitud"
+          : view === "notfound"
+            ? "notfound"
+            : "landing";
+    applyPageMetadata(page);
   }, [view]);
 
-  // Scroll a ancla en carga directa (ej.: /#servicios o /fidelizacion#planes).
+  // Reposition after rendering and closing the mobile menu. Never reset a
+  // same-page hash navigation to the top from the popstate handler.
   useEffect(() => {
-    if (window.location.hash) {
-      const id = window.location.hash.slice(1);
-      const t = window.setTimeout(() => {
-        document.getElementById(id)?.scrollIntoView();
-      }, 60);
-      return () => window.clearTimeout(t);
-    }
-  }, []);
+    scrollToCurrentHash();
+    window.addEventListener("hashchange", scrollToCurrentHash);
+    return () => window.removeEventListener("hashchange", scrollToCurrentHash);
+  }, [view]);
 
   const navigate = useCallback((path: string, nextView: AppView) => {
-    if (window.location.pathname !== path) {
+    if (`${window.location.pathname}${window.location.hash}` !== path) {
       window.history.pushState({}, "", path);
     }
     setView(nextView);
-    window.scrollTo({ top: 0 });
+    if (!path.includes("#")) window.scrollTo({ top: 0 });
   }, []);
 
   const toggleDarkMode = () => setIsDarkMode(!isDarkMode);
@@ -145,16 +107,8 @@ const App: React.FC = () => {
   // Los links de secciones vuelven al home (si hace falta) y scrollean a la sección.
   const goSection = useCallback(
     (id: string) => {
-      if (window.location.pathname !== "/") {
-        navigate("/", "landing");
-      }
-      window.requestAnimationFrame(() => {
-        window.setTimeout(() => {
-          document
-            .getElementById(id)
-            ?.scrollIntoView({ behavior: "smooth", block: "start" });
-        }, 100);
-      });
+      navigate(`/#${encodeURIComponent(id)}`, "landing");
+      scrollToCurrentHash();
     },
     [navigate],
   );
@@ -213,10 +167,39 @@ const App: React.FC = () => {
     );
   }
 
+  if (view === "notfound") {
+    return (
+      <div className="system-site">
+        <main className="max-w-3xl mx-auto px-6 py-24 min-h-screen">
+          <a href="/" aria-label="Simplificia, inicio">
+            <img
+              src="/img/logo.png"
+              width="185"
+              height="32"
+              alt="Simplificia"
+            />
+          </a>
+          <p className="mt-16 text-sm">404 · Página no encontrada</p>
+          <h1 className="text-4xl mt-5 mb-6">Volvamos a simplificar.</h1>
+          <p>
+            La página que buscás no existe. Conocé nuestros sistemas a medida
+            para empresas en Argentina.
+          </p>
+          <a href="/" className="inline-block mt-8 underline">
+            Volver al inicio
+          </a>
+        </main>
+      </div>
+    );
+  }
   return <SystemLanding />;
 };
 
-export default function AppWithLoading() {
+export default function AppWithLoading({
+  initialPath = typeof window === "undefined" ? "/" : window.location.pathname,
+}: {
+  initialPath?: string;
+}) {
   return (
     <Suspense
       fallback={
@@ -228,7 +211,7 @@ export default function AppWithLoading() {
         </div>
       }
     >
-      <App />
+      <App initialPath={initialPath} />
     </Suspense>
   );
 }

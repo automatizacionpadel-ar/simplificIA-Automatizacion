@@ -226,9 +226,9 @@ export const Fidelizacion: React.FC<FidelizacionProps> = ({ onStartAudit, onSoli
               <span className="w-1.5 h-1.5 rounded-sm bg-primary animate-pulse"></span>
               Fidelización
             </div>
-            <h2 className="text-4xl md:text-6xl font-black text-slate-900 dark:text-white leading-[1.05] tracking-tight">
+            <h1 className="text-4xl md:text-6xl font-black text-slate-900 dark:text-white leading-[1.05] tracking-tight">
               Que tus clientes vuelvan, <span className="text-primary">con una tarjeta que ya llevan en el celular.</span>
-            </h2>
+            </h1>
             <p className="text-slate-500 dark:text-slate-400 text-lg md:text-xl max-w-xl mx-auto lg:mx-0 leading-relaxed">
               Tarjetas de fidelización digitales para tu comercio. Sin apps que descargar, sin cartón que se pierde: escanean un QR y listo.
             </p>
@@ -261,7 +261,7 @@ export const Fidelizacion: React.FC<FidelizacionProps> = ({ onStartAudit, onSoli
         {/* Cómo funciona */}
         <div className="text-center space-y-4 mb-16">
           <span className="text-primary font-bold text-xs uppercase tracking-[0.3em]">Cómo funciona</span>
-          <h3 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white">Simple para vos, simple para tus clientes</h3>
+          <h2 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white">Simple para vos, simple para tus clientes</h2>
           <p className="text-slate-500 dark:text-slate-400 max-w-xl mx-auto text-lg leading-relaxed">
             En cinco pasos pasás del cartón perdido a una tarjeta que se actualiza sola en el celular.
           </p>
@@ -278,7 +278,7 @@ export const Fidelizacion: React.FC<FidelizacionProps> = ({ onStartAudit, onSoli
               <div className="flex items-center gap-3 text-primary font-bold text-[10px] uppercase tracking-[0.2em] mb-3">
                 <div className="h-[2px] w-8 bg-primary" /> Paso {idx + 1}
               </div>
-              <h4 className="text-xl font-bold mb-3 text-slate-900 dark:text-white">{step.title}</h4>
+              <h3 className="text-xl font-bold mb-3 text-slate-900 dark:text-white">{step.title}</h3>
               <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">{step.description}</p>
             </li>
           ))}
@@ -287,7 +287,7 @@ export const Fidelizacion: React.FC<FidelizacionProps> = ({ onStartAudit, onSoli
         {/* Tipos de tarjeta */}
         <div className="text-center space-y-4 mb-16">
           <span className="text-primary font-bold text-xs uppercase tracking-[0.3em]">Tipos de tarjeta</span>
-          <h3 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white">Elegí cómo premiar a tus clientes</h3>
+          <h2 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white">Elegí cómo premiar a tus clientes</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24">
           {CARD_TYPES.map((card, idx) => (
@@ -303,7 +303,7 @@ export const Fidelizacion: React.FC<FidelizacionProps> = ({ onStartAudit, onSoli
               <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
                 <SiteIcon name={card.icon} className="text-[32px]" />
               </div>
-              <h4 className="text-xl font-bold mb-3 text-slate-900 dark:text-white">{card.title}</h4>
+              <h3 className="text-xl font-bold mb-3 text-slate-900 dark:text-white">{card.title}</h3>
               <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">{card.description}</p>
             </div>
           ))}
@@ -312,7 +312,7 @@ export const Fidelizacion: React.FC<FidelizacionProps> = ({ onStartAudit, onSoli
         {/* Para qué negocios */}
         <div className="text-center space-y-4 mb-16">
           <span className="text-primary font-bold text-xs uppercase tracking-[0.3em]">¿Para quién es?</span>
-          <h3 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white">Ideal si tus clientes vuelven seguido</h3>
+          <h2 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white">Ideal si tus clientes vuelven seguido</h2>
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-24">
           {BUSINESS_TYPES.map((business, idx) => (
@@ -331,7 +331,7 @@ export const Fidelizacion: React.FC<FidelizacionProps> = ({ onStartAudit, onSoli
         {/* Beneficios */}
         <div className="text-center space-y-4 mb-16">
           <span className="text-primary font-bold text-xs uppercase tracking-[0.3em]">Beneficios</span>
-          <h3 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white">Por qué te va a servir</h3>
+          <h2 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white">Por qué te va a servir</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
           {BENEFITS.map((benefit, idx) => (
@@ -342,13 +342,13 @@ export const Fidelizacion: React.FC<FidelizacionProps> = ({ onStartAudit, onSoli
               <div className="w-10 h-10 rounded-sm bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors mb-4">
                 <SiteIcon name={benefit.icon} className="text-[20px]" />
               </div>
-              <h4 className="text-xl font-bold text-slate-900 dark:text-white mb-2">{benefit.title}</h4>
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">{benefit.title}</h3>
               <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">{benefit.description}</p>
             </div>
           ))}
           <div className="p-8 bg-primary rounded-[2rem] text-primary-foreground flex flex-col justify-center shadow-xl shadow-primary/20">
             <SiteIcon name="wallet" className="text-4xl mb-4" />
-            <h4 className="text-xl font-black mb-2">Compatible con Google Wallet</h4>
+            <h3 className="text-xl font-black mb-2">Compatible con Google Wallet</h3>
             <p className="text-primary-foreground/80 text-sm leading-relaxed">
               Tus clientes guardan la tarjeta en la billetera del celular. En iPhone acceden desde un enlace web, y el
               soporte para Apple Wallet está en camino.
@@ -359,7 +359,7 @@ export const Fidelizacion: React.FC<FidelizacionProps> = ({ onStartAudit, onSoli
         {/* Planes */}
         <div id="fidelizacion-planes" className="text-center space-y-4 mb-16 scroll-mt-24">
           <span className="text-primary font-bold text-xs uppercase tracking-[0.3em]">Planes</span>
-          <h3 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white">Elegí tu plan</h3>
+          <h2 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white">Elegí tu plan</h2>
           <p className="text-slate-500 dark:text-slate-400 max-w-xl mx-auto text-lg leading-relaxed">
             Empezá simple y crecé cuando quieras. Sin hardware especial ni instalaciones raras.
           </p>
@@ -434,9 +434,9 @@ export const Fidelizacion: React.FC<FidelizacionProps> = ({ onStartAudit, onSoli
                     </span>
                   )}
                 </div>
-                <h4 className={`text-xl font-bold mb-1 ${plan.highlighted ? 'text-primary-foreground' : 'text-slate-900 dark:text-white'}`}>
+                <h3 className={`text-xl font-bold mb-1 ${plan.highlighted ? 'text-primary-foreground' : 'text-slate-900 dark:text-white'}`}>
                   {plan.name}
-                </h4>
+                </h3>
                 <p className={`text-sm mb-4 ${plan.highlighted ? 'text-primary-foreground/80' : 'text-slate-500 dark:text-slate-400'}`}>
                   {plan.description}
                 </p>
@@ -532,7 +532,7 @@ export const Fidelizacion: React.FC<FidelizacionProps> = ({ onStartAudit, onSoli
         {/* FAQ */}
         <div className="text-center space-y-4 mb-16">
           <span className="text-primary font-bold text-xs uppercase tracking-[0.3em]">Preguntas frecuentes</span>
-          <h3 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white">Dudas típicas, respuestas claras</h3>
+          <h2 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white">Dudas típicas, respuestas claras</h2>
         </div>
         <div className="max-w-3xl mx-auto space-y-4 mb-24">
           {FAQS.map((faq, idx) => (
@@ -552,9 +552,9 @@ export const Fidelizacion: React.FC<FidelizacionProps> = ({ onStartAudit, onSoli
           <div className="absolute top-0 left-0 w-64 h-64 bg-primary/20 blur-[100px] -z-0 -translate-x-1/2 -translate-y-1/2" />
           <div className="absolute bottom-0 right-0 w-96 h-96 bg-primary/10 blur-[120px] -z-0 translate-x-1/4 translate-y-1/4" />
           <div className="space-y-6 relative z-10">
-            <h3 className="text-white text-4xl md:text-6xl font-black max-w-2xl leading-tight">
+            <h2 className="text-white text-4xl md:text-6xl font-black max-w-2xl leading-tight">
               Empezá a fidelizar esta semana
-            </h3>
+            </h2>
             <p className="text-slate-400 text-lg md:text-xl max-w-xl mx-auto">
               Contanos de tu comercio y te mostramos cómo quedaría tu tarjeta. Sin compromiso.
             </p>
